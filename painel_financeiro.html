@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel Financeiro — TKC Capital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+  :root{
+    --gold:#c9a96e;--gold-dim:#a07840;--gold-bg:rgba(201,169,110,0.08);--gold-border:rgba(201,169,110,0.25);
+    --bg:#0d0d0b;--bg2:#131310;--bg3:#1a1916;--surface:#1e1d1a;--surface2:#252420;
+    --border:rgba(255,255,255,0.08);--border-md:rgba(255,255,255,0.14);
+    --text:#f0ede6;--text-muted:#9e9b8e;--text-dim:#5c5a52;
+    --green:#6aab45;--green-bg:rgba(106,171,69,0.1);
+    --amber:#c9a96e;--amber-bg:rgba(201,169,110,0.08);
+    --red:#c0392b;--red-bg:rgba(192,57,43,0.1);
+    --radius:8px;--radius-sm:5px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);font-family:'Inter',system-ui,sans-serif;color:var(--text);min-height:100vh}
+  .topbar{background:var(--bg2);border-bottom:1px solid var(--border);padding:0 2rem;height:64px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+  .brand{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:500;letter-spacing:2px;color:var(--gold);text-transform:uppercase}
+  .brand span{color:var(--text-muted);font-weight:300;font-size:13px;letter-spacing:1px;margin-left:12px;font-family:'Inter',sans-serif}
+  .topbar-right{display:flex;align-items:center;gap:10px}
+  .page{max-width:1040px;margin:0 auto;padding:2.5rem 1.5rem 5rem}
+  .page-header{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:2rem;border-bottom:1px solid var(--border);padding-bottom:1.75rem}
+  .page-header h1{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:400;color:var(--text);margin-bottom:4px}
+  .page-header p{font-size:13px;color:var(--text-muted)}
+  .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:1.75rem}
+  .metric{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem 1.5rem}
+  .ml{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--text-dim);margin-bottom:8px}
+  .mv{font-size:22px;font-weight:500;font-family:'Cormorant Garamond',serif}
+  .mv.gold{color:var(--gold)} .mv.green{color:var(--green)} .mv.muted{color:var(--text-muted)}
+  .tabs{display:flex;border-bottom:1px solid var(--border);margin-bottom:1.5rem;overflow-x:auto}
+  .tab{padding:10px 18px;font-size:12px;font-weight:600;letter-spacing:.4px;color:var(--text-dim);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;display:flex;align-items:center;gap:7px;transition:color .2s}
+  .tab:hover{color:var(--text-muted)} .tab.active{color:var(--gold);border-bottom-color:var(--gold)}
+  .tab-panel{display:none} .tab-panel.active{display:block}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;margin-bottom:1rem}
+  .sec-title{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.2px;color:var(--text-dim);margin-bottom:1.25rem;display:flex;align-items:center;gap:6px}
+  .sec-title i{color:var(--gold)}
+  .tbl{width:100%;border-collapse:collapse;font-size:13px}
+  .tbl th{font-size:10px;font-weight:600;color:var(--text-dim);padding:8px 10px;border-bottom:1px solid var(--border);text-align:left;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap}
+  .tbl td{padding:10px;border-bottom:1px solid var(--border);vertical-align:middle}
+  .tbl tr:last-child td{border-bottom:none}
+  .tbl tr:hover td{background:rgba(255,255,255,.02)}
+  .tbl tfoot td{border-top:1px solid var(--border-md);font-weight:600;padding-top:12px}
+  .pill{display:inline-block;font-size:10px;padding:2px 8px;border-radius:10px;font-weight:600}
+  .p-int{background:var(--green-bg);color:var(--green)}
+  .p-par{background:var(--gold-bg);color:var(--gold)}
+  .p-proprio{background:var(--gold-bg);color:var(--gold);border:1px solid var(--gold-border)}
+  .p-parceira{background:rgba(255,255,255,.04);color:var(--text-muted);border:1px solid var(--border)}
+  .sbtn{font-size:11px;padding:4px 12px;border-radius:20px;border:none;cursor:pointer;font-weight:600;white-space:nowrap;font-family:'Inter',sans-serif;transition:opacity .2s}
+  .sbtn:hover{opacity:.8}
+  .sbtn-pend{background:var(--red-bg);color:var(--red)}
+  .sbtn-ok{background:var(--green-bg);color:var(--green)}
+  .btn{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;font-size:12px;font-weight:500;letter-spacing:.3px;border-radius:var(--radius-sm);cursor:pointer;border:1px solid var(--border-md);background:transparent;color:var(--text-muted);transition:all .2s;font-family:'Inter',sans-serif}
+  .btn:hover{border-color:var(--gold-border);color:var(--gold)}
+  .btn-gold{background:var(--gold);color:#0d0d0b;border-color:var(--gold)}
+  .btn-gold:hover{opacity:.85;color:#0d0d0b}
+  .sum-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:1rem 1.25rem;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-sm);margin-bottom:8px;flex-wrap:wrap}
+  .sr-name{font-size:14px;font-weight:500;color:var(--text);margin-bottom:3px}
+  .sr-detail{font-size:12px;color:var(--text-dim)}
+  .sr-val{font-size:20px;font-weight:500;color:var(--green);white-space:nowrap;font-family:'Cormorant Garamond',serif}
+  .badge-n{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;border-radius:9px;font-size:10px;font-weight:700;padding:0 5px;background:var(--red-bg);color:var(--red)}
+  .badge-a{background:var(--gold-bg);color:var(--gold)}
+  .loading-wrap{text-align:center;padding:4rem;color:var(--text-dim);font-size:13px}
+  .spinner{display:inline-block;width:28px;height:28px;border:1px solid var(--border-md);border-top-color:var(--gold);border-radius:50%;animation:spin 1s linear infinite;margin-bottom:14px}
+  .empty{text-align:center;padding:3rem;color:var(--text-dim);font-size:13px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @media(max-width:700px){.metrics{grid-template-columns:1fr 1fr}.page-header{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand">TKC <span>Painel Financeiro</span></div>
+  <div class="topbar-right">
+    <select id="sel-mes" onchange="filtrarMes()" style="font-size:12px;padding:7px 12px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface);color:var(--text-muted);font-family:'Inter',sans-serif">
+      <option value="">Todos os meses</option>
+    </select>
+    <button class="btn" onclick="carregarDados()"><i class="ti ti-refresh"></i> Atualizar</button>
+  </div>
+</div>
+
+<div class="page">
+  <div class="page-header">
+    <div>
+      <h1>Consolidado de Comissões e Faturamento</h1>
+      <p id="painel-sub">Carregando dados da planilha...</p>
+    </div>
+  </div>
+
+  <div id="loading-wrap" class="loading-wrap">
+    <div class="spinner"></div>
+    <div>Buscando dados da planilha...</div>
+  </div>
+
+  <div id="painel-content" style="display:none">
+    <div class="metrics" id="metrics"></div>
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab('faturamento',this)"><i class="ti ti-file-invoice" style="font-size:14px"></i> Faturamento próprio <span class="badge-n" id="badge-fat">0</span></div>
+      <div class="tab" onclick="switchTab('parceira',this)"><i class="ti ti-building-bank" style="font-size:14px"></i> Recebimento parceiras <span class="badge-n badge-a" id="badge-par">0</span></div>
+      <div class="tab" onclick="switchTab('comissoes',this)"><i class="ti ti-wallet" style="font-size:14px"></i> Comissões a pagar</div>
+      <div class="tab" onclick="switchTab('setores',this)"><i class="ti ti-chart-bar" style="font-size:14px"></i> Por setor</div>
+    </div>
+    <div class="tab-panel active" id="tab-faturamento"></div>
+    <div class="tab-panel" id="tab-parceira"></div>
+    <div class="tab-panel" id="tab-comissoes"></div>
+    <div class="tab-panel" id="tab-setores"></div>
+  </div>
+
+  <div id="erro-wrap" style="display:none" class="empty">
+    <i class="ti ti-alert-circle" style="font-size:32px;color:var(--red);display:block;margin-bottom:10px"></i>
+    <div id="erro-msg">Não foi possível carregar os dados.</div>
+    <button class="btn" style="margin:1rem auto 0" onclick="carregarDados()"><i class="ti ti-refresh"></i> Tentar novamente</button>
+  </div>
+</div>
+
+<script>
+const SHEETS_URL='https://script.google.com/macros/s/AKfycbyIRWddhu4VnpSSXpFjWFaJB8nSpksEtLtZ1guGtcLAXZqvQZrvq0sCNPljaYvPA1Gp3w/exec';
+let TODOS=[],DADOS=[];
+const STATUS_LOCAL={};
+function fmt(v){return(v||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function fmtS(v){return Math.round(v||0).toLocaleString('pt-BR')}
+function switchTab(id,el){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));el.classList.add('active');document.getElementById('tab-'+id).classList.add('active')}
+async function carregarDados(){
+  document.getElementById('loading-wrap').style.display='block';
+  document.getElementById('painel-content').style.display='none';
+  document.getElementById('erro-wrap').style.display='none';
+  try{
+    const resp=await fetch(SHEETS_URL+'?action=read&t='+Date.now());
+    const text=await resp.text();
+    let json;try{json=JSON.parse(text)}catch(e){json={status:'ok',registros:[]}}
+    if(json.status==='ok'){
+      TODOS=json.registros||[];popularFiltroMes();filtrarMes();
+      document.getElementById('loading-wrap').style.display='none';
+      document.getElementById('painel-content').style.display='block';
+      document.getElementById('painel-sub').textContent=TODOS.length===0?'Nenhum relatório enviado ainda.':TODOS.length+' registro(s) carregado(s) da planilha';
+    }else throw new Error(json.msg||'Erro desconhecido');
+  }catch(e){
+    TODOS=[];popularFiltroMes();filtrarMes();
+    document.getElementById('loading-wrap').style.display='none';
+    document.getElementById('painel-content').style.display='block';
+    document.getElementById('painel-sub').textContent='Os relatórios aparecerão aqui conforme os setores enviarem.';
+  }
+}
+function popularFiltroMes(){
+  const sel=document.getElementById('sel-mes');
+  const meses=[...new Set(TODOS.map(r=>r.mes).filter(Boolean))].sort().reverse();
+  const atual=sel.value;sel.innerHTML='<option value="">Todos os meses</option>';
+  meses.forEach(m=>{const[ano,mn]=m.split('-');const label=new Date(ano,parseInt(mn)-1,1).toLocaleString('pt-BR',{month:'long',year:'numeric'});sel.innerHTML+=`<option value="${m}" ${m===atual?'selected':''}>${label}</option>`});
+}
+function filtrarMes(){const mes=document.getElementById('sel-mes').value;DADOS=mes?TODOS.filter(r=>r.mes===mes):TODOS;renderPainel()}
+function getStatus(key,def){return STATUS_LOCAL[key]!==undefined?STATUS_LOCAL[key]:def}
+function toggleStatus(key,def){const cur=getStatus(key,def);STATUS_LOCAL[key]=cur==='pendente'?(def==='emitido'?'emitido':'pago'):'pendente';renderPainel()}
+function renderPainel(){
+  const proprio=DADOS.filter(d=>d.fluxo==='proprio');
+  const parceira=DADOS.filter(d=>d.fluxo==='parceira');
+  const totalProprio=proprio.reduce((a,d)=>a+(parseFloat(d.valorOperacao)||0),0);
+  const totalParceira=parceira.reduce((a,d)=>a+(parseFloat(d.comRecebida)||0),0);
+  const totalCom=DADOS.reduce((a,d)=>a+(parseFloat(d.comissaoValor)||0),0);
+  const pendFat=proprio.filter((d,i)=>getStatus('fat-'+i+'-'+(d.mes||'')+(d.produto||''),'pendente')==='pendente').length;
+  const pendPag=parceira.filter((d,i)=>getStatus('pag-'+i+'-'+(d.mes||'')+(d.produto||''),'pendente')==='pendente').length;
+  document.getElementById('badge-fat').textContent=pendFat;
+  document.getElementById('badge-par').textContent=pendPag;
+  document.getElementById('metrics').innerHTML=`
+    <div class="metric"><div class="ml">Faturamento próprio</div><div class="mv gold">R$ ${fmtS(totalProprio)}</div></div>
+    <div class="metric"><div class="ml">Recebido de parceiras</div><div class="mv muted">R$ ${fmtS(totalParceira)}</div></div>
+    <div class="metric"><div class="ml">Comissões a pagar</div><div class="mv green">R$ ${fmtS(totalCom)}</div></div>
+    <div class="metric"><div class="ml">Total de registros</div><div class="mv">${DADOS.length}</div></div>`;
+
+  // TAB FATURAMENTO
+  let fatHtml='';
+  if(!proprio.length){fatHtml='<div class="empty"><i class="ti ti-inbox" style="font-size:28px;display:block;margin-bottom:8px"></i>Nenhum registro de faturamento próprio.</div>'}
+  else{
+    fatHtml+=`<div class="card"><div class="sec-title"><i class="ti ti-file-invoice"></i> Clientes para emissão de boleto / nota fiscal</div><table class="tbl"><thead><tr><th>Cliente</th><th>Setor / Produto</th><th>Contato</th><th>Valor</th><th>Vencimento</th><th>Status</th></tr></thead><tbody>`;
+    proprio.forEach((d,i)=>{
+      const key='fat-'+i+'-'+(d.mes||'')+(d.produto||''),st=getStatus(key,'pendente');
+      fatHtml+=`<tr><td><div style="font-weight:500">${d.clienteNome||'—'}</div><div style="font-size:11px;color:var(--text-dim)">${d.clienteCpfCnpj||''}</div></td><td><div>${d.setor||''}</div><div style="font-size:11px;color:var(--text-dim)">${d.produto||''}</div></td><td><div style="font-size:12px">${d.clienteEmail||'—'}</div><div style="font-size:11px;color:var(--text-dim)">${d.clienteTel||''}</div></td><td style="font-weight:500">R$ ${fmt(parseFloat(d.valorFaturar)||0)}</td><td style="font-size:12px">${d.vencimento||'—'}</td><td><button class="sbtn ${st==='emitido'?'sbtn-ok':'sbtn-pend'}" onclick="toggleStatus('${key}','emitido')">${st==='emitido'?'✓ Emitido':'Pendente'}</button></td></tr>`;
+    });
+    fatHtml+='</tbody></table></div>';
+    fatHtml+=`<div class="card"><div class="sec-title"><i class="ti ti-users"></i> Comissões — faturamento próprio</div><table class="tbl"><thead><tr><th>Consultor / Parceiro</th><th>Setor / Produto</th><th>Valor venda</th><th>Comissão %</th><th>Comissão R$</th></tr></thead><tbody>`;
+    proprio.forEach(d=>{
+      const tipo=d.tipoResponsavel||'';
+      fatHtml+=`<tr><td>${d.nomeResponsavel||'—'} <span class="pill ${tipo==='interno'?'p-int':'p-par'}">${tipo==='interno'?'Interno':'Parceiro'}</span>${d.cpfCnpjResponsavel?`<div style="font-size:11px;color:var(--text-dim)">${d.cpfCnpjResponsavel}</div>`:''}</td><td><div>${d.setor||''}</div><div style="font-size:11px;color:var(--text-dim)">${d.produto||''}</div></td><td>R$ ${fmt(parseFloat(d.valorOperacao)||0)}</td><td>${d.comissaoPct||0}%</td><td style="color:var(--green);font-weight:600">R$ ${fmt(parseFloat(d.comissaoValor)||0)}</td></tr>`;
+    });
+    const tc=proprio.reduce((a,d)=>a+(parseFloat(d.comissaoValor)||0),0);
+    fatHtml+=`</tbody><tfoot><tr><td colspan="4" style="color:var(--text-dim)">Total comissões</td><td style="color:var(--green)">R$ ${fmt(tc)}</td></tr></tfoot></table></div>`;
+  }
+  document.getElementById('tab-faturamento').innerHTML=fatHtml;
+
+  // TAB PARCEIRAS
+  let parHtml='';
+  if(!parceira.length){parHtml='<div class="empty"><i class="ti ti-inbox" style="font-size:28px;display:block;margin-bottom:8px"></i>Nenhum registro de parceiras.</div>'}
+  else{
+    parHtml+=`<div class="card"><div class="sec-title"><i class="ti ti-building-bank"></i> Comissões recebidas de parceiras — repasse pendente</div><table class="tbl"><thead><tr><th>Setor / Produto</th><th>Parceira</th><th>Valor operação</th><th>Com. recebida</th><th>Responsável</th><th>Repasse</th><th>Status</th></tr></thead><tbody>`;
+    let totOp=0,totCR=0,totRep=0;
+    parceira.forEach((d,i)=>{
+      const key='pag-'+i+'-'+(d.mes||'')+(d.produto||''),st=getStatus(key,'pendente');
+      const comRec=parseFloat(d.comRecebida)||0,rep=parseFloat(d.comissaoValor)||0;
+      totOp+=parseFloat(d.valorOperacao)||0;totCR+=comRec;totRep+=rep;
+      const tipo=d.tipoResponsavel||'';
+      parHtml+=`<tr><td><div style="font-weight:500">${d.setor||''}</div><div style="font-size:11px;color:var(--text-dim)">${d.produto||''}</div></td><td><div>${d.parceiraNome||'—'}</div><div style="font-size:11px;color:var(--text-dim)">${d.parceiraCnpj||''}</div></td><td>R$ ${fmt(parseFloat(d.valorOperacao)||0)}</td><td style="font-weight:600;color:var(--gold)">R$ ${fmt(comRec)}</td><td>${d.nomeResponsavel||'—'} <span class="pill ${tipo==='interno'?'p-int':'p-par'}">${tipo==='interno'?'Interno':'Parceiro'}</span>${d.cpfCnpjResponsavel?`<div style="font-size:11px;color:var(--text-dim)">${d.cpfCnpjResponsavel}</div>`:''}</td><td style="color:var(--green);font-weight:600">R$ ${fmt(rep)} <span style="font-size:11px;color:var(--text-dim)">(${d.comissaoPct||0}%)</span></td><td><button class="sbtn ${st==='pago'?'sbtn-ok':'sbtn-pend'}" onclick="toggleStatus('${key}','pago')">${st==='pago'?'✓ Pago':'Pendente'}</button></td></tr>`;
+    });
+    parHtml+=`</tbody><tfoot><tr><td colspan="2" style="color:var(--text-dim)">Total</td><td>R$ ${fmt(totOp)}</td><td style="color:var(--gold)">R$ ${fmt(totCR)}</td><td></td><td style="color:var(--green)">R$ ${fmt(totRep)}</td><td></td></tr></tfoot></table></div>`;
+  }
+  document.getElementById('tab-parceira').innerHTML=parHtml;
+
+  // TAB COMISSÕES
+  const porPessoa={};
+  DADOS.forEach(d=>{const k=d.nomeResponsavel||'Sem nome';if(!porPessoa[k])porPessoa[k]={nome:k,tipo:d.tipoResponsavel,cpf:d.cpfCnpjResponsavel||'',vendas:[],total:0};porPessoa[k].vendas.push(d.produto);porPessoa[k].total+=parseFloat(d.comissaoValor)||0});
+  let comHtml='<div class="card"><div class="sec-title"><i class="ti ti-wallet"></i> Resumo por consultor / parceiro</div>';
+  if(!Object.keys(porPessoa).length){comHtml+='<div class="empty">Nenhuma comissão registrada.</div>'}
+  else{
+    Object.values(porPessoa).sort((a,b)=>b.total-a.total).forEach(p=>{
+      comHtml+=`<div class="sum-row"><div><div class="sr-name">${p.nome} <span class="pill ${p.tipo==='interno'?'p-int':'p-par'}">${p.tipo==='interno'?'Consultor interno':'Parceiro externo'}</span></div><div class="sr-detail">${p.cpf?p.cpf+' · ':''}${p.vendas.length} venda(s): ${p.vendas.join(', ')}</div></div><div class="sr-val">R$ ${fmt(p.total)}</div></div>`;
+    });
+    const tot=Object.values(porPessoa).reduce((a,p)=>a+p.total,0);
+    comHtml+=`<div style="text-align:right;font-size:18px;font-weight:500;padding-top:14px;border-top:1px solid var(--border-md);color:var(--green);font-family:'Cormorant Garamond',serif">Total a pagar: R$ ${fmt(tot)}</div>`;
+  }
+  comHtml+='</div>';
+  document.getElementById('tab-comissoes').innerHTML=comHtml;
+
+  // TAB SETORES
+  const porSetor={};
+  DADOS.forEach(d=>{const s=d.setor||'Outros';if(!porSetor[s])porSetor[s]={fluxo:d.fluxo,qtd:0,totalOp:0,totalCom:0};porSetor[s].qtd++;porSetor[s].totalOp+=parseFloat(d.valorOperacao)||0;porSetor[s].totalCom+=parseFloat(d.comissaoValor)||0});
+  let setHtml='<div class="card"><div class="sec-title"><i class="ti ti-chart-bar"></i> Desempenho por setor</div>';
+  if(!Object.keys(porSetor).length){setHtml+='<div class="empty">Nenhum dado disponível.</div>'}
+  else{
+    setHtml+=`<table class="tbl"><thead><tr><th>Setor</th><th>Fluxo</th><th>Operações</th><th>Volume total</th><th>Comissão gerada</th></tr></thead><tbody>`;
+    Object.entries(porSetor).sort((a,b)=>b[1].totalCom-a[1].totalCom).forEach(([nome,s])=>{
+      setHtml+=`<tr><td style="font-weight:500">${nome}</td><td><span class="pill ${s.fluxo==='proprio'?'p-proprio':'p-parceira'}">${s.fluxo==='proprio'?'Próprio':'Parceira'}</span></td><td>${s.qtd}</td><td>R$ ${fmt(s.totalOp)}</td><td style="color:var(--green);font-weight:600">R$ ${fmt(s.totalCom)}</td></tr>`;
+    });
+    const totOp=Object.values(porSetor).reduce((a,s)=>a+s.totalOp,0),totCom=Object.values(porSetor).reduce((a,s)=>a+s.totalCom,0);
+    setHtml+=`</tbody><tfoot><tr><td colspan="3" style="color:var(--text-dim)">Total</td><td>R$ ${fmt(totOp)}</td><td style="color:var(--green)">R$ ${fmt(totCom)}</td></tr></tfoot></table>`;
+  }
+  setHtml+='</div>';
+  document.getElementById('tab-setores').innerHTML=setHtml;
+}
+carregarDados();
+</script>
+</body>
+</html>

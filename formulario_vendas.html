@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Relatório de Vendas — TKC Capital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+  :root {
+    --gold:#c9a96e; --gold-dim:#a07840; --gold-bg:rgba(201,169,110,0.08); --gold-border:rgba(201,169,110,0.25);
+    --bg:#0d0d0b; --bg2:#131310; --bg3:#1a1916; --surface:#1e1d1a; --surface2:#252420;
+    --border:rgba(255,255,255,0.08); --border-md:rgba(255,255,255,0.14);
+    --text:#f0ede6; --text-muted:#9e9b8e; --text-dim:#5c5a52;
+    --green:#6aab45; --green-bg:rgba(106,171,69,0.1);
+    --red:#c0392b; --red-bg:rgba(192,57,43,0.1);
+    --radius:8px; --radius-sm:5px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);font-family:'Inter',system-ui,sans-serif;color:var(--text);min-height:100vh}
+  .topbar{background:var(--bg2);border-bottom:1px solid var(--border);padding:0 2rem;height:64px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+  .brand{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:500;letter-spacing:2px;color:var(--gold);text-transform:uppercase}
+  .brand span{color:var(--text-muted);font-weight:300;font-size:13px;letter-spacing:1px;margin-left:12px;font-family:'Inter',sans-serif}
+  .topbar-right{font-size:12px;color:var(--text-dim);letter-spacing:.5px}
+  .page{max-width:800px;margin:0 auto;padding:3rem 1.5rem 5rem}
+  .page-header{margin-bottom:2.5rem;border-bottom:1px solid var(--border);padding-bottom:1.75rem}
+  .page-header h1{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:400;color:var(--text);margin-bottom:6px;letter-spacing:.5px}
+  .page-header p{font-size:13px;color:var(--text-muted)}
+  .stepper{display:flex;align-items:center;margin-bottom:2.5rem}
+  .st-item{display:flex;align-items:center;gap:10px}
+  .st-dot{width:32px;height:32px;border-radius:50%;border:1px solid var(--border-md);background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:var(--text-dim);flex-shrink:0;transition:all .25s}
+  .st-dot.active{border-color:var(--gold);color:var(--gold);background:var(--gold-bg)}
+  .st-dot.done{border-color:var(--green);color:var(--green);background:var(--green-bg)}
+  .st-label{font-size:12px;color:var(--text-dim);letter-spacing:.3px;white-space:nowrap;font-weight:500}
+  .st-label.active{color:var(--gold)} .st-label.done{color:var(--green)}
+  .st-line{flex:1;height:1px;background:var(--border);margin:0 10px;min-width:24px}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.75rem;margin-bottom:1rem}
+  .card-accent{border-left:2px solid var(--gold)}
+  .sec-title{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.2px;color:var(--text-dim);margin-bottom:1.25rem;display:flex;align-items:center;gap:6px}
+  .sec-title i{color:var(--gold)}
+  .row{display:grid;gap:14px;margin-bottom:14px}
+  .c1{grid-template-columns:1fr} .c2{grid-template-columns:1fr 1fr} .c3{grid-template-columns:1fr 1fr 1fr}
+  .field{display:flex;flex-direction:column;gap:6px}
+  label{font-size:11px;font-weight:500;color:var(--text-dim);letter-spacing:.6px;text-transform:uppercase}
+  .req{color:var(--gold)}
+  input,select,textarea{width:100%;padding:10px 13px;font-size:13px;font-family:'Inter',sans-serif;background:var(--bg3);color:var(--text);border:1px solid var(--border);border-radius:var(--radius-sm);transition:border-color .2s;-webkit-appearance:none}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold-dim)}
+  input::placeholder,textarea::placeholder{color:var(--text-dim)}
+  select option{background:var(--bg3);color:var(--text)}
+  textarea{resize:vertical;min-height:64px}
+  input[readonly]{background:var(--bg2);color:var(--text-muted)}
+  .radio-group{display:flex;gap:8px;flex-wrap:wrap}
+  .ropt{display:flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--border);border-radius:var(--radius-sm);cursor:pointer;font-size:13px;color:var(--text-muted);background:var(--bg3);flex:1;min-width:140px;transition:all .2s}
+  .ropt:hover{border-color:var(--border-md);color:var(--text)}
+  .ropt.sel-green{border-color:rgba(106,171,69,.3);background:var(--green-bg);color:var(--green)}
+  .ropt input[type=radio]{display:none}
+  .sale-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;margin-bottom:10px}
+  .sale-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem}
+  .sale-title{font-size:13px;font-weight:500;color:var(--text);display:flex;align-items:center;gap:10px}
+  .btn-rm{background:transparent;border:none;cursor:pointer;color:var(--text-dim);font-size:20px;line-height:1;padding:2px 6px;border-radius:4px}
+  .btn-rm:hover{color:var(--red);background:var(--red-bg)}
+  .block{border:1px solid var(--border);border-radius:var(--radius-sm);padding:1.25rem;margin-top:12px;background:var(--bg3)}
+  .block-title{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;display:flex;align-items:center;gap:5px}
+  .bt-gold{color:var(--gold)} .bt-green{color:var(--green)} .bt-muted{color:var(--text-muted)}
+  .fbadge{display:inline-flex;align-items:center;gap:5px;font-size:10px;padding:3px 9px;border-radius:20px;font-weight:500;letter-spacing:.3px}
+  .fb-p{background:var(--gold-bg);color:var(--gold);border:1px solid var(--gold-border)}
+  .fb-e{background:rgba(255,255,255,.04);color:var(--text-muted);border:1px solid var(--border)}
+  .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:1.5rem 0}
+  .metric{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:1rem 1.25rem}
+  .ml{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--text-dim);margin-bottom:6px}
+  .mv{font-size:20px;font-weight:500;color:var(--text);font-family:'Cormorant Garamond',serif}
+  .mv.gold{color:var(--gold)} .mv.green{color:var(--green)}
+  .btn-nav{display:flex;gap:10px;margin-top:1.5rem;justify-content:space-between}
+  .btn-next{flex:1;padding:13px;font-size:13px;font-weight:500;letter-spacing:.5px;background:var(--gold);border:none;border-radius:var(--radius-sm);cursor:pointer;color:#0d0d0b;display:flex;align-items:center;justify-content:center;gap:8px;transition:opacity .2s;font-family:'Inter',sans-serif}
+  .btn-next:hover{opacity:.85} .btn-next.loading{opacity:.5;pointer-events:none}
+  .btn-next.green-btn{background:var(--green);color:#fff}
+  .btn-back{padding:13px 20px;font-size:13px;font-family:'Inter',sans-serif;background:transparent;border:1px solid var(--border-md);border-radius:var(--radius-sm);cursor:pointer;color:var(--text-muted);transition:all .2s}
+  .btn-back:hover{border-color:var(--gold-border);color:var(--text)}
+  .btn-add{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-family:'Inter',sans-serif;font-weight:500;padding:9px 16px;border:1px dashed var(--border-md);border-radius:var(--radius-sm);background:transparent;color:var(--text-muted);cursor:pointer;letter-spacing:.3px;margin-top:8px;transition:all .2s}
+  .btn-add:hover{border-color:var(--gold-border);color:var(--gold)}
+  .step{display:none} .step.active{display:block;animation:fadeIn .3s ease}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .recap-tbl{width:100%;border-collapse:collapse;font-size:13px}
+  .recap-tbl th{font-size:10px;font-weight:600;color:var(--text-dim);padding:8px 10px;border-bottom:1px solid var(--border);text-align:left;text-transform:uppercase;letter-spacing:.6px}
+  .recap-tbl td{padding:10px;border-bottom:1px solid var(--border);vertical-align:top}
+  .recap-tbl tr:last-child td{border-bottom:none}
+  .recap-tbl tfoot td{border-top:1px solid var(--border-md);font-weight:600;padding-top:12px}
+  .pill{display:inline-block;font-size:10px;padding:2px 8px;border-radius:10px;font-weight:600}
+  .p-int{background:var(--green-bg);color:var(--green)} .p-par{background:var(--gold-bg);color:var(--gold)}
+  .alert-box{padding:.875rem 1rem;border-radius:var(--radius-sm);font-size:13px;display:flex;gap:8px;align-items:flex-start;margin-bottom:14px}
+  .a-gold{background:var(--gold-bg);border:1px solid var(--gold-border);color:var(--gold)}
+  .a-muted{background:rgba(255,255,255,.03);border:1px solid var(--border);color:var(--text-muted)}
+  .confirm-wrap{display:none;text-align:center;padding:4rem 1rem}
+  .confirm-icon{font-size:52px;color:var(--gold);margin-bottom:1.25rem}
+  .confirm-wrap h2{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:400;margin-bottom:8px;color:var(--text)}
+  .confirm-wrap p{font-size:13px;color:var(--text-muted)}
+  .confirm-card{text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;margin-top:2rem;font-size:13px;line-height:2.4;color:var(--text-muted)}
+  .confirm-card b{color:var(--text);font-weight:500}
+  .divider{height:1px;background:var(--border);margin:1.75rem 0}
+  .hidden{display:none!important} .show{display:block!important}
+  @media(max-width:600px){.c2,.c3{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}.radio-group{flex-direction:column}.brand span{display:none}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand">TKC <span>Relatório Interno</span></div>
+  <div class="topbar-right" id="topbar-date"></div>
+</div>
+<div class="page">
+  <div class="page-header">
+    <h1>Relatório de Faturamento Mensal</h1>
+    <p>Preencha as informações do seu setor para consolidação pelo financeiro</p>
+  </div>
+  <div id="form-wrap">
+    <div class="stepper" id="stepper"></div>
+    <div class="step" id="step-1">
+      <div class="card card-accent">
+        <div class="sec-title"><i class="ti ti-building"></i> Identificação</div>
+        <div class="row c3">
+          <div class="field"><label>Setor <span class="req">*</span></label>
+            <select id="s-setor" onchange="onSetor()">
+              <option value="">Selecionar...</option>
+              <option value="imobiliario">Crédito Imobiliário</option>
+              <option value="federal">Crédito Federal</option>
+              <option value="tributario">Tributário</option>
+              <option value="seguros">Seguros</option>
+              <option value="saude">Plano de Saúde</option>
+              <option value="contabilidade">Contabilidade</option>
+              <option value="planejamento">Planejamento Financeiro (TKC Journey)</option>
+              <option value="investimentos">Gestão de Investimentos</option>
+            </select>
+          </div>
+          <div class="field"><label>Responsável <span class="req">*</span></label><input type="text" id="s-resp" placeholder="Seu nome completo"></div>
+          <div class="field"><label>Mês de referência <span class="req">*</span></label><input type="month" id="s-mes"></div>
+        </div>
+        <div id="setor-box" class="hidden" style="margin-top:4px"></div>
+      </div>
+      <div class="btn-nav"><div></div><button class="btn-next" onclick="goStep(2)">Registrar vendas <i class="ti ti-arrow-right"></i></button></div>
+    </div>
+    <div class="step" id="step-2">
+      <div id="sales-list"></div>
+      <button class="btn-add" onclick="addSale()"><i class="ti ti-plus"></i> Adicionar venda</button>
+      <div class="metrics">
+        <div class="metric"><div class="ml">Total operações</div><div class="mv" id="m-total">R$ 0</div></div>
+        <div class="metric"><div class="ml">Comissões</div><div class="mv green" id="m-com">R$ 0</div></div>
+        <div class="metric"><div class="ml">Registros</div><div class="mv gold" id="m-qtd">0</div></div>
+      </div>
+      <div class="btn-nav">
+        <button class="btn-back" onclick="goStep(1)"><i class="ti ti-arrow-left"></i> Voltar</button>
+        <button class="btn-next" onclick="goStep(3)">Revisar e enviar <i class="ti ti-arrow-right"></i></button>
+      </div>
+    </div>
+    <div class="step" id="step-3">
+      <div class="card"><div class="sec-title"><i class="ti ti-user"></i> Identificação</div><div id="recap-id" style="font-size:13px;color:var(--text-muted);line-height:2.4"></div></div>
+      <div class="card"><div class="sec-title"><i class="ti ti-receipt"></i> Vendas registradas</div><div id="recap-sales"></div></div>
+      <div class="card">
+        <div class="sec-title"><i class="ti ti-notes"></i> Observações para o financeiro</div>
+        <div class="field"><label>Pendências, acordos especiais ou avisos</label><textarea id="s-obs" placeholder="Ex: comissão diferenciada, venda condicional, parceiro com contrato em revisão..."></textarea></div>
+      </div>
+      <div class="btn-nav">
+        <button class="btn-back" onclick="goStep(2)"><i class="ti ti-arrow-left"></i> Voltar</button>
+        <button class="btn-next green-btn" id="btn-enviar" onclick="submitForm()"><i class="ti ti-send"></i> Enviar ao financeiro</button>
+      </div>
+    </div>
+  </div>
+  <div class="confirm-wrap" id="confirm-view">
+    <div class="confirm-icon"><i class="ti ti-circle-check"></i></div>
+    <h2>Relatório enviado</h2>
+    <p id="c-sub">Os dados foram registrados na planilha do financeiro.</p>
+    <div class="confirm-card" id="c-detail"></div>
+    <div class="divider"></div>
+    <button class="btn-add" style="margin:0 auto" onclick="resetAll()"><i class="ti ti-plus"></i> Novo relatório</button>
+  </div>
+</div>
+<script>
+const SHEETS_URL='https://script.google.com/macros/s/AKfycbyIRWddhu4VnpSSXpFjWFaJB8nSpksEtLtZ1guGtcLAXZqvQZrvq0sCNPljaYvPA1Gp3w/exec';
+const CFG={
+  imobiliario:{label:'Crédito Imobiliário',fluxo:'parceira',produtos:['Financiamento Imobiliário','Consórcio Imobiliário','CGI – Crédito com Garantia Imobiliária']},
+  federal:{label:'Crédito Federal',fluxo:'parceira',produtos:['FGTS – Saque Aniversário','Crédito Consignado','Refinanciamento','Outros']},
+  tributario:{label:'Tributário',fluxo:'proprio',produtos:['Assessoria Tributária','Planejamento Tributário','Restituição de Tributos','Defesa Administrativa/Judicial']},
+  seguros:{label:'Seguros',fluxo:'parceira',produtos:['Seguro de Vida','Seguro Residencial','Seguro Auto','Seguro Empresarial','Seguro Rural','Previdência Privada']},
+  saude:{label:'Plano de Saúde',fluxo:'parceira',produtos:['Plano Individual','Plano Familiar','Plano Empresarial (PME)','Plano Empresarial – Grande Empresa','Odontológico']},
+  contabilidade:{label:'Contabilidade',fluxo:'parceira',produtos:['Contabilidade Mensal (PJ)','Abertura de Empresa','Encerramento de Empresa','Declaração IRPF','Relatório Gerencial']},
+  planejamento:{label:'Planejamento Financeiro (TKC Journey)',fluxo:'proprio',produtos:['TKC Journey – Diagnóstico','TKC Journey – Plano Completo','Consultoria Avulsa','Revisão de Planejamento']},
+  investimentos:{label:'Gestão de Investimentos',fluxo:'parceira',produtos:['Captação de Novos Clientes','Taxa de Administração/Gestão','Taxa de Performance','Assessoria de Investimentos']}
+};
+const STEPS=['Identificação','Vendas','Revisão'];
+let cur=1,sc=0;
+document.getElementById('topbar-date').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+function fmt(v){return(v||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function fmtS(v){return Math.round(v||0).toLocaleString('pt-BR')}
+function getKey(){return document.getElementById('s-setor').value}
+function getCfg(){return CFG[getKey()]||null}
+function buildStepper(){
+  const el=document.getElementById('stepper');el.innerHTML='';
+  STEPS.forEach((s,i)=>{
+    const n=i+1;
+    if(i>0){const l=document.createElement('div');l.className='st-line';el.appendChild(l)}
+    const w=document.createElement('div');w.className='st-item';
+    w.innerHTML=`<div class="st-dot ${n<cur?'done':n===cur?'active':''}">${n<cur?'<i class="ti ti-check" style="font-size:13px"></i>':n}</div><span class="st-label ${n<cur?'done':n===cur?'active':''}">${s}</span>`;
+    el.appendChild(w);
+  });
+}
+function onSetor(){
+  const cfg=getCfg();const box=document.getElementById('setor-box');
+  document.getElementById('sales-list').innerHTML='';sc=0;calcM();
+  if(!cfg){box.className='hidden';return}
+  if(cfg.fluxo==='proprio'){box.className='alert-box a-gold show';box.innerHTML=`<i class="ti ti-file-invoice" style="font-size:15px;flex-shrink:0;margin-top:1px"></i><span><strong>Faturamento próprio</strong> — preencha os dados do cliente para o financeiro emitir boleto e nota fiscal.</span>`}
+  else{box.className='alert-box a-muted show';box.innerHTML=`<i class="ti ti-building-bank" style="font-size:15px;flex-shrink:0;margin-top:1px"></i><span><strong>Faturamento pela parceira</strong> — informe a comissão que será repassada. O financeiro distribuirá internamente.</span>`}
+}
+function goStep(n){
+  if(n>=2){const k=getKey(),r=document.getElementById('s-resp').value.trim(),m=document.getElementById('s-mes').value;if(!k||!r||!m){alert('Preencha setor, responsável e mês de referência.');return}if(n===2&&!document.getElementById('sales-list').children.length)addSale()}
+  if(n===3){if(!document.getElementById('sales-list').children.length){alert('Adicione ao menos uma venda.');return}buildRecap()}
+  document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));
+  document.getElementById('step-'+n).classList.add('active');cur=n;buildStepper();window.scrollTo({top:0,behavior:'smooth'});
+}
+function prodOpts(){const cfg=getCfg();if(!cfg)return'';return cfg.produtos.map(p=>`<option value="${p}">${p}</option>`).join('')+'<option value="Outro">Outro</option>'}
+function addSale(){
+  const cfg=getCfg();if(!cfg)return;sc++;const id=sc;const isProprio=cfg.fluxo==='proprio';
+  const div=document.createElement('div');div.className='sale-card';div.id='sale-'+id;
+  div.innerHTML=`
+  <div class="sale-hdr">
+    <div class="sale-title"><span style="font-family:'Cormorant Garamond',serif;font-size:16px;color:var(--gold)">Venda #${id}</span><span class="fbadge ${isProprio?'fb-p':'fb-e'}"><i class="ti ${isProprio?'ti-file-invoice':'ti-building-bank'}" style="font-size:10px"></i>${isProprio?'Faturamento próprio':'Faturamento pela parceira'}</span></div>
+    <button class="btn-rm" onclick="rmSale(${id})">×</button>
+  </div>
+  <div class="row c2">
+    <div class="field"><label>Produto / Serviço <span class="req">*</span></label><select onchange="calcM()"><option value="">Selecionar...</option>${prodOpts()}</select></div>
+    <div class="field"><label>Valor da operação (R$) <span class="req">*</span></label><input type="number" min="0" step="0.01" placeholder="0,00" oninput="calcSale(${id})"></div>
+  </div>
+  ${isProprio?`<div class="block"><div class="block-title bt-gold"><i class="ti ti-user" style="font-size:12px"></i> Dados do cliente para faturamento</div>
+    <div class="row c2"><div class="field"><label>Nome / Razão social <span class="req">*</span></label><input type="text" placeholder="Nome completo ou razão social"></div><div class="field"><label>CPF / CNPJ <span class="req">*</span></label><input type="text" placeholder="000.000.000-00" maxlength="18" oninput="maskDoc(this)"></div></div>
+    <div class="row c2"><div class="field"><label>E-mail do cliente</label><input type="email" placeholder="cliente@email.com"></div><div class="field"><label>E-mail financeiro / cobrança</label><input type="email" placeholder="financeiro@empresa.com"></div></div>
+    <div class="row c3"><div class="field"><label>Telefone / WhatsApp</label><input type="tel" placeholder="(00) 00000-0000" maxlength="15" oninput="maskPhone(this)"></div><div class="field"><label>Valor a faturar (R$)</label><input type="number" min="0" step="0.01" placeholder="0,00"></div><div class="field"><label>Vencimento</label><input type="date"></div></div>
+    <div class="row c1"><div class="field"><label>Endereço (para NF)</label><input type="text" placeholder="Rua, número, bairro, cidade, CEP"></div></div>
+  </div>`:`<div class="block"><div class="block-title bt-muted"><i class="ti ti-building-bank" style="font-size:12px"></i> Comissão recebida da parceira</div>
+    <div class="row c3"><div class="field"><label>Nome da parceira <span class="req">*</span></label><input type="text" placeholder="Razão social"></div><div class="field"><label>CNPJ da parceira</label><input type="text" placeholder="00.000.000/0000-00" maxlength="18" oninput="maskDoc(this)"></div><div class="field"><label>Comissão recebida (R$) <span class="req">*</span></label><input type="number" min="0" step="0.01" placeholder="0,00" oninput="calcSale(${id})" id="cr-${id}"></div></div>
+  </div>`}
+  <div class="block"><div class="block-title bt-green"><i class="ti ti-users" style="font-size:12px"></i> Responsável pela venda</div>
+    <div class="row c1" style="margin-bottom:10px"><div class="field"><label>Tipo <span class="req">*</span></label><div class="radio-group">
+      <label class="ropt" onclick="selTipo(${id},'interno',this)"><input type="radio" name="tipo-${id}" value="interno"><i class="ti ti-user-check" style="font-size:15px"></i> Consultor interno</label>
+      <label class="ropt" onclick="selTipo(${id},'parceiro',this)"><input type="radio" name="tipo-${id}" value="parceiro"><i class="ti ti-handshake" style="font-size:15px"></i> Parceiro externo</label>
+    </div></div></div>
+    <div id="ri-${id}" class="hidden"><div class="row c2"><div class="field"><label>Nome do consultor <span class="req">*</span></label><input type="text" placeholder="Nome completo"></div><div class="field"><label>Comissão acordada (%)</label><input type="number" min="0" max="100" step="0.01" placeholder="%" oninput="calcSale(${id})"></div></div><div class="row c1" id="cvi-wrap-${id}" style="display:none"><div class="field"><label>Comissão a pagar (R$)</label><input type="number" readonly id="cvi-${id}" style="color:var(--green);font-weight:600"></div></div></div>
+    <div id="rp-${id}" class="hidden"><div class="row c3"><div class="field"><label>Nome do parceiro <span class="req">*</span></label><input type="text" placeholder="Nome ou razão social"></div><div class="field"><label>CPF / CNPJ <span class="req">*</span></label><input type="text" placeholder="CPF ou CNPJ" maxlength="18" oninput="maskDoc(this)"></div><div class="field"><label>Comissão acordada (%)</label><input type="number" min="0" max="100" step="0.01" placeholder="%" oninput="calcSale(${id})"></div></div><div class="row c1" id="cvp-wrap-${id}" style="display:none"><div class="field"><label>Comissão a pagar (R$)</label><input type="number" readonly id="cvp-${id}" style="color:var(--green);font-weight:600"></div></div></div>
+  </div>`;
+  document.getElementById('sales-list').appendChild(div);calcM();
+}
+function rmSale(id){const el=document.getElementById('sale-'+id);if(el)el.remove();calcM()}
+function selTipo(id,tipo,el){
+  document.querySelectorAll(`[name="tipo-${id}"]`).forEach(r=>r.closest('.ropt').classList.remove('sel-green'));
+  el.classList.add('sel-green');
+  document.getElementById('ri-'+id).className=tipo==='interno'?'show':'hidden';
+  document.getElementById('rp-'+id).className=tipo==='parceiro'?'show':'hidden';
+  calcSale(id);
+}
+function calcSale(id){
+  const cfg=getCfg();if(!cfg)return;
+  let base=0;
+  if(cfg.fluxo==='parceira')base=parseFloat(document.getElementById('cr-'+id)?.value)||0;
+  else base=parseFloat(document.getElementById('sale-'+id)?.querySelectorAll('input[type=number]')[0]?.value)||0;
+  const tipo=document.querySelector(`[name="tipo-${id}"]:checked`)?.value;
+  if(tipo==='interno'){const pct=parseFloat(document.querySelector('#ri-'+id+' input[type=number]')?.value)||0;const com=base*pct/100;document.getElementById('cvi-'+id).value=com.toFixed(2);document.getElementById('cvi-wrap-'+id).style.display=pct>0?'grid':'none'}
+  else if(tipo==='parceiro'){const inputs=document.querySelectorAll('#rp-'+id+' input[type=number]');const pct=parseFloat(inputs[0]?.value)||0;const com=base*pct/100;document.getElementById('cvp-'+id).value=com.toFixed(2);document.getElementById('cvp-wrap-'+id).style.display=pct>0?'grid':'none'}
+  calcM();
+}
+function calcM(){
+  const cards=document.querySelectorAll('#sales-list .sale-card');let total=0,com=0;
+  cards.forEach(card=>{const id=card.id.split('-')[1];total+=parseFloat(card.querySelectorAll('input[type=number]')[0]?.value)||0;com+=parseFloat(document.getElementById('cvi-'+id)?.value)||0;com+=parseFloat(document.getElementById('cvp-'+id)?.value)||0});
+  document.getElementById('m-total').textContent='R$ '+fmtS(total);
+  document.getElementById('m-com').textContent='R$ '+fmtS(com);
+  document.getElementById('m-qtd').textContent=cards.length;
+}
+function maskDoc(el){let v=el.value.replace(/\D/g,'');if(v.length<=11)v=v.replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2');else v=v.replace(/^(\d{2})(\d)/,'$1.$2').replace(/^(\d{2})\.(\d{3})(\d)/,'$1.$2.$3').replace(/\.(\d{3})(\d)/,'.$1/$2').replace(/(\d{4})(\d)/,'$1-$2');el.value=v}
+function maskPhone(el){let v=el.value.replace(/\D/g,'');v=v.replace(/^(\d{2})(\d)/,'($1) $2').replace(/(\d{5})(\d)/,'$1-$2');el.value=v}
+function buildRecap(){
+  const k=getKey(),cfg=CFG[k],resp=document.getElementById('s-resp').value,mes=document.getElementById('s-mes').value;
+  const[ano,m]=mes.split('-');const nm=new Date(ano,parseInt(m)-1,1).toLocaleString('pt-BR',{month:'long',year:'numeric'});
+  document.getElementById('recap-id').innerHTML=`<strong style="color:var(--text)">Setor:</strong> ${cfg.label} &nbsp;&nbsp; <strong style="color:var(--text)">Responsável:</strong> ${resp} &nbsp;&nbsp; <strong style="color:var(--text)">Mês:</strong> ${nm}`;
+  const cards=document.querySelectorAll('#sales-list .sale-card');let rows='',total=0,comTotal=0;
+  cards.forEach(card=>{
+    const id=card.id.split('-')[1],prod=card.querySelector('select')?.value||'—',val=parseFloat(card.querySelectorAll('input[type=number]')[0]?.value)||0;total+=val;
+    const tipo=document.querySelector(`[name="tipo-${id}"]:checked`)?.value||'';let nome='—',badge='',com=0;
+    if(tipo==='interno'){nome=document.querySelector('#ri-'+id+' input[type=text]')?.value||'—';badge='<span class="pill p-int">Interno</span>';com=parseFloat(document.getElementById('cvi-'+id)?.value)||0}
+    else if(tipo==='parceiro'){nome=document.querySelector('#rp-'+id+' input[type=text]')?.value||'—';badge='<span class="pill p-par">Parceiro</span>';com=parseFloat(document.getElementById('cvp-'+id)?.value)||0}
+    comTotal+=com;
+    const fb=cfg.fluxo==='proprio'?'<span class="fbadge fb-p" style="font-size:9px;padding:1px 6px">Próprio</span>':'<span class="fbadge fb-e" style="font-size:9px;padding:1px 6px">Parceira</span>';
+    rows+=`<tr><td>${prod} ${fb}</td><td>R$ ${fmt(val)}</td><td>${nome} ${badge}</td><td style="color:var(--green);font-weight:500">R$ ${fmt(com)}</td></tr>`;
+  });
+  document.getElementById('recap-sales').innerHTML=`<table class="recap-tbl"><thead><tr><th>Produto</th><th>Valor</th><th>Responsável</th><th>Comissão</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td colspan="2" style="color:var(--text-muted)">Total: R$ ${fmt(total)}</td><td></td><td style="color:var(--green)">R$ ${fmt(comTotal)}</td></tr></tfoot></table>`;
+}
+function coletarDados(){
+  const k=getKey(),cfg=CFG[k],resp=document.getElementById('s-resp').value,mes=document.getElementById('s-mes').value,obs=document.getElementById('s-obs').value,registros=[];
+  document.querySelectorAll('#sales-list .sale-card').forEach(card=>{
+    const id=card.id.split('-')[1],prod=card.querySelector('select')?.value||'',valorOp=parseFloat(card.querySelectorAll('input[type=number]')[0]?.value)||0;
+    const tipo=document.querySelector(`[name="tipo-${id}"]:checked`)?.value||'';
+    let nomeResp='',cpfResp='',comPct=0,comVal=0,parcNome='',parcCnpj='',comRec=0,cliNome='',cliDoc='',cliEmail='',cliEmailFin='',cliTel='',cliEnd='',valFat=0,venc='';
+    if(tipo==='interno'){const s=document.getElementById('ri-'+id);nomeResp=s.querySelector('input[type=text]')?.value||'';comPct=parseFloat(s.querySelector('input[type=number]')?.value)||0;comVal=parseFloat(document.getElementById('cvi-'+id)?.value)||0}
+    else if(tipo==='parceiro'){const s=document.getElementById('rp-'+id);const txts=s.querySelectorAll('input[type=text]');nomeResp=txts[0]?.value||'';cpfResp=txts[1]?.value||'';comPct=parseFloat(s.querySelector('input[type=number]')?.value)||0;comVal=parseFloat(document.getElementById('cvp-'+id)?.value)||0}
+    if(cfg.fluxo==='parceira'){const bl=card.querySelector('.block');const txts=bl.querySelectorAll('input[type=text]');parcNome=txts[0]?.value||'';parcCnpj=txts[1]?.value||'';comRec=parseFloat(document.getElementById('cr-'+id)?.value)||0}
+    else{const bl=card.querySelector('.block');const txts=bl.querySelectorAll('input[type=text],input[type=email],input[type=tel]');const bnums=bl.querySelectorAll('input[type=number]');const bdates=bl.querySelectorAll('input[type=date]');cliNome=txts[0]?.value||'';cliDoc=txts[1]?.value||'';cliEmail=txts[2]?.value||'';cliEmailFin=txts[3]?.value||'';cliTel=txts[4]?.value||'';cliEnd=txts[5]?.value||'';valFat=parseFloat(bnums[0]?.value)||0;venc=bdates[0]?.value||''}
+    registros.push({setor:cfg.label,mes,responsavel:resp,produto:prod,fluxo:cfg.fluxo,valorOperacao:valorOp,tipoResponsavel:tipo,nomeResponsavel:nomeResp,cpfCnpjResponsavel:cpfResp,comissaoPct:comPct,comissaoValor:comVal,parceiraNome:parcNome,parceiraCnpj:parcCnpj,comRecebida:comRec,clienteNome:cliNome,clienteCpfCnpj:cliDoc,clienteEmail:cliEmail,clienteEmailFin:cliEmailFin,clienteTel:cliTel,clienteEndereco:cliEnd,valorFaturar:valFat,vencimento:venc,obs});
+  });return registros;
+}
+async function submitForm(){
+  const btn=document.getElementById('btn-enviar');btn.classList.add('loading');btn.innerHTML='<span style="display:inline-block;animation:spin 1s linear infinite">⟳</span> Enviando...';
+  const registros=coletarDados();let erros=0;
+  for(const r of registros){try{await fetch(SHEETS_URL,{method:'POST',body:JSON.stringify(r)})}catch(e){erros++}}
+  const cfg=getCfg(),mes=document.getElementById('s-mes').value,[ano,m]=mes.split('-');
+  const nm=new Date(ano,parseInt(m)-1,1).toLocaleString('pt-BR',{month:'long',year:'numeric'});
+  document.getElementById('form-wrap').style.display='none';document.getElementById('confirm-view').style.display='block';
+  document.getElementById('c-sub').textContent=erros===0?'Dados salvos na planilha do financeiro.':'Verifique com o financeiro — alguns registros podem não ter sido enviados.';
+  document.getElementById('c-detail').innerHTML=`<b>Setor:</b> ${cfg.label}<br><b>Responsável:</b> ${document.getElementById('s-resp').value}<br><b>Mês:</b> ${nm}<br><b>Registros:</b> ${registros.length}<br><b>Comissão total:</b> <span style="color:var(--green)">${document.getElementById('m-com').textContent}</span>`;
+}
+function resetAll(){
+  ['s-setor','s-resp','s-mes','s-obs'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=''});
+  document.getElementById('sales-list').innerHTML='';document.getElementById('setor-box').className='hidden';
+  sc=0;cur=1;calcM();buildStepper();
+  document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));
+  document.getElementById('step-1').classList.add('active');
+  document.getElementById('form-wrap').style.display='block';document.getElementById('confirm-view').style.display='none';
+}
+cur=1;buildStepper();document.getElementById('step-1').classList.add('active');
+</script>
+</body>
+</html>
